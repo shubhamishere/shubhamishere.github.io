@@ -159,7 +159,9 @@ body[data-hero="dark"] .site-header:not(.scrolled) .nav-toggle {
   padding-block: var(--space-6);
   position: relative;
   z-index: 1;
-  background: linear-gradient(135deg, rgba(4, 92, 148, 0.45), rgba(76, 201, 69, 0.28));
+  background: linear-gradient(135deg, rgba(4, 92, 148, 0.4), rgba(76, 201, 69, 0.24));
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
 }
 
 .ticker-track {
