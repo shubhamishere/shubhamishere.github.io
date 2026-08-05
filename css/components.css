@@ -151,9 +151,9 @@ body[data-hero="dark"] .site-header:not(.scrolled) .nav-toggle {
 /* ===== Keyword ticker ===== */
 .ticker {
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  padding-block: var(--space-3);
+  border-top: 2px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.45);
+  padding-block: var(--space-6);
   position: relative;
   z-index: 1;
 }
@@ -161,17 +161,40 @@ body[data-hero="dark"] .site-header:not(.scrolled) .nav-toggle {
 .ticker-track {
   display: flex;
   width: max-content;
-  gap: var(--space-8);
-  animation: scroll-left 24s linear infinite;
+  gap: var(--space-9);
+  animation: scroll-left 38s linear infinite;
 }
 
-.ticker-track span {
-  font-size: 0.85rem;
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 1.2rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.92);
   white-space: nowrap;
+}
+
+.ticker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.ticker-icon svg {
+  width: 30px;
+  height: 30px;
 }
 
 @keyframes scroll-left {
