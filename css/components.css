@@ -129,13 +129,16 @@ body[data-hero="dark"] .site-header:not(.scrolled) .nav-toggle {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(4, 92, 148, 0.82), rgba(76, 201, 69, 0.55));
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 120px, rgba(0, 0, 0, 0) 260px);
   z-index: 0;
 }
 
 .hero .container {
   position: relative;
   z-index: 1;
+  max-width: 100%;
+  padding-inline: 0;
+  background: linear-gradient(135deg, rgba(4, 92, 148, 0.55), rgba(76, 201, 69, 0.35));
 }
 
 .hero-panel {
@@ -156,6 +159,7 @@ body[data-hero="dark"] .site-header:not(.scrolled) .nav-toggle {
   padding-block: var(--space-6);
   position: relative;
   z-index: 1;
+  background: linear-gradient(135deg, rgba(4, 92, 148, 0.45), rgba(76, 201, 69, 0.28));
 }
 
 .ticker-track {
