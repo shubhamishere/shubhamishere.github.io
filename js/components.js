@@ -61,6 +61,12 @@ class SiteFooter extends HTMLElement {
                 <a href="https://www.linkedin.com/company/bioprim-technologies" target="_blank" rel="noopener" aria-label="Bioprim Technologies on LinkedIn">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#fff;"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
                 </a>
+                <a href="https://www.youtube.com/@BioprimTechnologies" target="_blank" rel="noopener" aria-label="Bioprim Technologies on YouTube">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#fff;"><path fill-rule="evenodd" d="M5 4.5h14a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4zm4.75 4v7l6-3.5-6-3.5z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/bioprimtechnologies" target="_blank" rel="noopener" aria-label="Bioprim Technologies on Instagram">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#fff;"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>
+                </a>
               </div>
             </div>
             <div>

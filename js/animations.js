@@ -79,12 +79,17 @@ function initHeroSlides() {
   if (slides.length < 2) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const load = () => {
-    slides.forEach((slide) => {
-      if (slide.dataset.src) slide.src = slide.dataset.src;
-    });
+  // Load one slide ahead at a time so visitors don't download every photo up front.
+  const load = (slide) => {
+    if (!slide.dataset.src) return;
+    slide.src = slide.dataset.src;
+    slide.removeAttribute("data-src");
+  };
 
+  const start = () => {
     let current = 0;
+    load(slides[1]);
+
     setInterval(() => {
       const next = (current + 1) % slides.length;
       if (document.hidden || !slides[next].complete || !slides[next].naturalWidth) return;
@@ -92,12 +97,13 @@ function initHeroSlides() {
       slides[current].classList.replace("is-active", "is-previous");
       slides[next].classList.add("is-active");
       current = next;
-    }, 6000);
+      load(slides[(current + 1) % slides.length]);
+    }, 4500);
   };
 
-  // Fetch the other slides only after the page itself has finished loading.
-  if (document.readyState === "complete") load();
-  else window.addEventListener("load", load, { once: true });
+  // Fetch further slides only after the page itself has finished loading.
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
