@@ -10,8 +10,20 @@ site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding-block: var(--space-4);
-  transition: background var(--transition-base), backdrop-filter var(--transition-base), box-shadow var(--transition-base), padding var(--transition-base);
+  padding-block: var(--space-3);
+}
+
+/* Glass sits on a pseudo-element: backdrop-filter on the header itself would make it
+   the containing block for the fixed mobile menu and cause sideways scrolling. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  box-shadow: var(--glass-shadow);
 }
 
 .site-header .container {
@@ -21,14 +33,6 @@ site-header {
   gap: var(--space-5);
 }
 
-.site-header.scrolled {
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
-  box-shadow: var(--glass-shadow);
-  padding-block: var(--space-3);
-}
-
 .brand {
   display: flex;
   align-items: center;
@@ -36,12 +40,6 @@ site-header {
   font-weight: 800;
   font-size: 1.1rem;
   color: var(--navy-900);
-}
-
-body[data-hero="dark"] .site-header:not(.scrolled) .brand,
-body[data-hero="dark"] .site-header:not(.scrolled) .nav-links a,
-body[data-hero="dark"] .site-header:not(.scrolled) .nav-toggle {
-  color: #fff;
 }
 
 .brand img {
@@ -125,14 +123,6 @@ body[data-hero="dark"] .site-header:not(.scrolled) .nav-toggle {
   overflow: hidden;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 120px, rgba(0, 0, 0, 0) 260px);
-  z-index: 0;
-}
-
 .hero .container {
   position: relative;
   z-index: 1;
@@ -156,7 +146,7 @@ body[data-hero="dark"] .site-header:not(.scrolled) .nav-toggle {
   overflow: hidden;
   border-top: 2px solid rgba(255, 255, 255, 0.45);
   border-bottom: 2px solid rgba(255, 255, 255, 0.45);
-  padding-block: var(--space-6);
+  padding-block: var(--space-2);
   position: relative;
   z-index: 1;
   background: linear-gradient(135deg, rgba(4, 92, 148, 0.4), rgba(76, 201, 69, 0.24));

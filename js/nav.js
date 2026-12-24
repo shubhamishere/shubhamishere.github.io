@@ -5,12 +5,6 @@ function initHeaderBehavior() {
 
   if (!header) return;
 
-  const onScroll = () => {
-    header.classList.toggle("scrolled", window.scrollY > 40);
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
   if (toggle && links) {
     toggle.addEventListener("click", () => {
       const isOpen = links.classList.toggle("open");
