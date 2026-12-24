@@ -74,7 +74,34 @@ function initGalleryControls() {
   });
 }
 
+function initHeroSlides() {
+  const slides = Array.from(document.querySelectorAll(".hero-slide"));
+  if (slides.length < 2) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const load = () => {
+    slides.forEach((slide) => {
+      if (slide.dataset.src) slide.src = slide.dataset.src;
+    });
+
+    let current = 0;
+    setInterval(() => {
+      const next = (current + 1) % slides.length;
+      if (document.hidden || !slides[next].complete || !slides[next].naturalWidth) return;
+      slides.forEach((slide) => slide.classList.remove("is-previous"));
+      slides[current].classList.replace("is-active", "is-previous");
+      slides[next].classList.add("is-active");
+      current = next;
+    }, 6000);
+  };
+
+  // Fetch the other slides only after the page itself has finished loading.
+  if (document.readyState === "complete") load();
+  else window.addEventListener("load", load, { once: true });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initHeroSlides();
   initScrollReveal();
   initCountUp();
   initGalleryControls();
