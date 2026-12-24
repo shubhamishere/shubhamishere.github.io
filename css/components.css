@@ -307,6 +307,13 @@ site-header {
   padding-block: var(--space-8) var(--space-6);
 }
 
+/* The transparent logo has navy parts that vanish on the navy footer, so give it a white disc */
+.site-footer .brand img {
+  padding: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
 .site-footer h4 {
   color: #fff;
   font-size: 0.95rem;

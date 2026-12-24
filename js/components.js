@@ -20,7 +20,7 @@ class SiteHeader extends HTMLElement {
       <header class="site-header">
         <div class="container">
           <a class="brand" href="index.html">
-            <img src="assets/images/logo/bp-logo.png" alt="Bioprim Technologies logo" width="40" height="40">
+            <img src="assets/images/logo/bp-logo.png?v=2" alt="Bioprim Technologies logo" width="40" height="40">
             <span>Bioprim Technologies</span>
           </a>
           <nav>
@@ -51,7 +51,7 @@ class SiteFooter extends HTMLElement {
           <div class="footer-grid">
             <div>
               <a class="brand" href="index.html" style="color:#fff;">
-                <img src="assets/images/logo/bp-logo.png" alt="Bioprim Technologies logo" width="40" height="40">
+                <img src="assets/images/logo/bp-logo.png?v=2" alt="Bioprim Technologies logo" width="40" height="40">
                 <span>Bioprim Technologies</span>
               </a>
               <p style="color:rgba(255,255,255,0.65); margin-top:1rem; max-width:32ch;">
